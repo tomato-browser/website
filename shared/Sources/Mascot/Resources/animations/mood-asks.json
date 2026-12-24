@@ -1,0 +1,185 @@
+{
+  "name": "mood-asks",
+  "duration": 4.8,
+  "loops": true,
+  "tracks": [
+    {
+      "part": "brow-left",
+      "keys": [
+        {
+          "t": 0,
+          "opacity": 1,
+          "y": -34,
+          "scaleX": 1.35,
+          "scaleY": 1.35
+        },
+        {
+          "t": 1,
+          "opacity": 1,
+          "y": -34,
+          "scaleX": 1.35,
+          "scaleY": 1.35
+        }
+      ]
+    },
+    {
+      "part": "brow-right",
+      "keys": [
+        {
+          "t": 0,
+          "opacity": 1,
+          "y": -34,
+          "scaleX": 1.35,
+          "scaleY": 1.35
+        },
+        {
+          "t": 1,
+          "opacity": 1,
+          "y": -34,
+          "scaleX": 1.35,
+          "scaleY": 1.35
+        }
+      ]
+    },
+    {
+      "part": "question",
+      "keys": [
+        {
+          "t": 0,
+          "opacity": 1,
+          "rotate": -8,
+          "y": 0
+        },
+        {
+          "t": 0.5,
+          "opacity": 1,
+          "rotate": 6,
+          "y": -14
+        },
+        {
+          "t": 1,
+          "opacity": 1,
+          "rotate": -8,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "part": "tomato",
+      "keys": [
+        {
+          "t": 0,
+          "y": 0
+        },
+        {
+          "t": 0.7,
+          "y": 0
+        },
+        {
+          "t": 0.76,
+          "y": -63
+        },
+        {
+          "t": 0.82,
+          "y": 0
+        },
+        {
+          "t": 0.87,
+          "y": -31
+        },
+        {
+          "t": 0.92,
+          "y": 0
+        },
+        {
+          "t": 1,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "part": "leaf-left",
+      "keys": [
+        {
+          "t": 0,
+          "rotate": 0
+        },
+        {
+          "t": 0.25,
+          "rotate": -3.0
+        },
+        {
+          "t": 0.75,
+          "rotate": 3.0
+        },
+        {
+          "t": 1,
+          "rotate": 0
+        }
+      ]
+    },
+    {
+      "part": "leaf-right",
+      "keys": [
+        {
+          "t": 0,
+          "rotate": 0
+        },
+        {
+          "t": 0.25,
+          "rotate": 3.0
+        },
+        {
+          "t": 0.75,
+          "rotate": -3.0
+        },
+        {
+          "t": 1,
+          "rotate": 0
+        }
+      ]
+    },
+    {
+      "part": "leaf-centre",
+      "keys": [
+        {
+          "t": 0,
+          "rotate": 0
+        },
+        {
+          "t": 0.25,
+          "rotate": -1.5
+        },
+        {
+          "t": 0.75,
+          "rotate": 1.5
+        },
+        {
+          "t": 1,
+          "rotate": 0
+        }
+      ]
+    },
+    {
+      "part": "stem",
+      "keys": [
+        {
+          "t": 0,
+          "rotate": 0
+        },
+        {
+          "t": 0.25,
+          "rotate": -1.5
+        },
+        {
+          "t": 0.75,
+          "rotate": 1.5
+        },
+        {
+          "t": 1,
+          "rotate": 0
+        }
+      ]
+    }
+  ]
+}

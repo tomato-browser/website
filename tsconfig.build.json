@@ -1,0 +1,7 @@
+{
+  "extends": "./tsconfig.json",
+  // The deploy type checks what ships and nothing else. A test that stops
+  // compiling should fail `npm test`, never a release: the site went down once
+  // because a test imported a file that is not in git.
+  "exclude": ["**/*.test.ts", "dev-server.ts"]
+}

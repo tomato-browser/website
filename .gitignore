@@ -1,0 +1,26 @@
+node_modules/
+public/styles.css
+public/download.js
+public/site.js
+public/release-manifest.js
+# Built from src/routes.ts by vite.config.ts.
+public/sitemap.xml
+public/robots.txt
+public/llms.txt
+# Built from the app's markdown by vite.config.ts.
+public/help/
+public/privacy/
+public/terms/
+public/changelog/
+public/404.html
+public/404.css
+
+# OS, secrets, editors, logs, local Vercel link.
+.DS_Store
+.env
+.env.*
+!.env.example
+.vercel/
+.vscode/
+.idea/
+*.log
