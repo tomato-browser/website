@@ -36,25 +36,22 @@ npm run typecheck
 | --- | --- |
 | `public/` | The deploy folder: the home page, images, fonts, videos and update feeds |
 | `src/` | Scripts, page builders and tests |
-| `content/changelog.md` | The text of the `/changelog` page |
-| `shared/` | Copies of files owned by the app and marketing repositories |
+| `content/` | The changelog text, plus the legal text and mascot copied from the app |
 | `install-guide/` | The installer window background, used by the app's packaging script |
-| `parked/` | Code kept out of the deploy: the old download page and the beta sign up |
-| `mock/` | A design mock |
 
 The build also writes `/help`, `/privacy`, `/terms`, `/changelog`, the 404 page, `sitemap.xml`, `robots.txt` and `llms.txt` into `public/`. Git ignores those.
 
-## Shared files
+## Files from the app
 
-The help, privacy and terms text, the mascot and a few other files belong to other repositories. This one keeps copies in `shared/`, so it builds on its own. **Do not edit `shared/` by hand.** Change the original, then:
+The help, privacy and terms text and the 404 mascot belong to the app repository. This one keeps copies in `content/legal/` and `content/mascot/`, so it builds on its own. Do not edit the copies. Change the original, then:
 
 ```bash
-scripts/sync-shared.sh     # expects ../app and ../marketing
+scripts/sync-content.sh     # expects ../app
 npm run build && npm test
-git diff shared/
+git diff content/
 ```
 
-Set `APP` or `MARKETING` if those repositories live elsewhere.
+Set `APP` if that repository lives elsewhere.
 
 ## Deploy
 

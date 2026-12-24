@@ -1,11 +1,9 @@
 /// <reference types="vite/client" />
 import { describe, expect, it } from "vitest";
-import releaseNotes from "../shared/CHANGELOG.md?raw";
-import faq from "../shared/Sources/App/Resources/Legal/faq.md?raw";
-import privacy from "../shared/Sources/App/Resources/Legal/privacy.md?raw";
-import terms from "../shared/Sources/App/Resources/Legal/terms.md?raw";
+import faq from "../content/legal/faq.md?raw";
+import privacy from "../content/legal/privacy.md?raw";
+import terms from "../content/legal/terms.md?raw";
 import changelogMd from "../content/changelog.md?raw";
-import downloadHtml from "../parked/download/index.html?raw";
 import homeHtml from "../public/index.html?raw";
 import vercelJson from "../vercel.json?raw";
 import { changelogPage, parseChangelog } from "./changelog";
@@ -19,8 +17,7 @@ const page = parse(changelogPage(changelogMd));
 const MAX_WORDS = 40;
 
 describe("the changelog", () => {
-  it("merges every app version so far into one beta, 0.1.0", () => {
-    expect(releaseNotes).toMatch(/^## \[0\.7\.0\]/m);
+  it("lists every build so far as one beta, 0.1.0", () => {
     expect(changelog.entries.map((entry) => entry.version)).toEqual(["0.1.0"]);
     expect(text(page.querySelector('[data-version="0.1.0"] h2'))).toBe("Version 0.1.0 (beta)");
     expect(page.querySelectorAll('[data-version="0.1.0"] li').length).toBeGreaterThanOrEqual(7);
@@ -65,16 +62,12 @@ describe("the footer", () => {
 
   const docs = {
     home: parse(homeHtml),
-    download: parse(downloadHtml),
     changelog: page,
     ...Object.fromEntries(LEGAL_PAGES.map((legal) => [legal.slug, parse(legalPage(legal, SOURCES[legal.file]))])),
   };
 
   it("everyPageFooterLinksChangelog: every live page links the changelog, after Privacy", () => {
-    // The parked download page is no longer served, so the live footer rule
-    // does not apply to it; its dock is still checked below.
-    const live = Object.fromEntries(Object.entries(docs).filter(([name]) => name !== "download"));
-    for (const [name, doc] of Object.entries(live)) {
+    for (const [name, doc] of Object.entries(docs)) {
       const labels = footer(doc).map(text);
       expect(labels.indexOf("Changelog"), name).toBe(labels.indexOf("Privacy") + 1);
       expect(footer(doc).find((a) => text(a) === "Changelog")?.getAttribute("href"), name).toBe("/changelog/");

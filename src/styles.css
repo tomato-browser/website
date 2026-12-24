@@ -405,38 +405,6 @@
 .hl-layer > .hl-probe { visibility: hidden; }
 
 @layer components {
-  /* The beta form. The field and the button share one ring, as the mock settled. */
-  .reg-combo { position: relative; display: flex; height: 72px; padding: 1px; border-radius: 999px; background: rgb(255 255 255 / 0.14); }
-  .reg-combo-in { display: flex; align-items: center; gap: 8px; width: 100%; padding-left: 24px; padding-right: 5px; border-radius: inherit; background: #0b0b0e; }
-  .reg-combo input { flex: 1; min-width: 0; border: 0; background: none; color: var(--color-heading); font-size: 17px; }
-  .reg-combo input::placeholder { color: var(--color-faint); }
-  .reg-combo input:focus { outline: none; }
-  .reg-combo:focus-within { background: rgb(236 230 255 / 0.5); }
-  .reg-combo input[aria-invalid="true"] ~ * { opacity: 0.6; }
-  .reg-combo:has(input[aria-invalid="true"]) { background: var(--color-coral); }
-
-  .reg-go { height: 60px; padding-inline: 24px; border-radius: 999px; background: var(--color-coral); color: var(--color-ink); font-size: 15px; font-weight: 600; white-space: nowrap; transition: background-color var(--hover) var(--ease), scale var(--press) var(--ease); }
-  .reg-go:hover { background: #ff7a7a; }
-  .reg-go:active { scale: 0.97; }
-  .reg-go[disabled] { background: #4a4b4f; color: var(--color-faint); }
-
-  /* The one field a person never sees and a script fills in. */
-  .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-
-  .reg-bad { color: var(--color-coral-soft); }
-  .reg-ok { display: flex; align-items: flex-start; gap: 14px; padding: 20px; border: 1px solid var(--color-line); border-radius: 16px; background: var(--color-raised); }
-  .reg-ok-mark { display: grid; place-items: center; flex-shrink: 0; width: 36px; height: 36px; border-radius: 999px; background: rgb(89 212 153 / 0.14); color: var(--color-safe); }
-  .reg-rise { animation: reg-rise 320ms var(--ease) both; }
-  @keyframes reg-rise { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
-
-  @media (prefers-reduced-motion: reduce) {
-    .reg-go:active { scale: none; }
-    .reg-rise { animation-duration: 150ms; }
-    @keyframes reg-rise { from { opacity: 0; } to { opacity: 1; } }
-  }
-}
-
-@layer components {
   /* The film's centre control. It stops short of the bottom so the native
      control bar keeps its clicks: covering it would cost seek and volume. */
   .film { position: relative; }

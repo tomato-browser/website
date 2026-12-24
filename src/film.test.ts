@@ -1,6 +1,5 @@
 /// <reference types="vite/client" />
 import { beforeEach, describe, expect, it } from "vitest";
-import narrationLines from "../shared/launch-video/public/lines.json";
 import homeHtml from "../public/index.html?raw";
 import { startFilm } from "./film";
 
@@ -115,28 +114,5 @@ describe("the toggle", () => {
     await video.play();
     (video as unknown as { finish: () => void }).finish();
     expect(toggle.getAttribute("aria-label")).toMatch(/play/i);
-  });
-});
-
-describe("the written transcript", () => {
-  const spoken = (narrationLines as { text: string }[]).map((line) => line.text);
-  const transcript = [...home.querySelectorAll("#film details p")].map((p) => p.textContent ?? "").join(" ");
-
-  it("says every word the narration says, in order", () => {
-    // Rewriting a line in narrate.py without this would leave the page telling
-    // deaf visitors something the film no longer says.
-    const flat = transcript.replace(/\s+/g, " ");
-    let at = 0;
-    for (const line of spoken) {
-      const found = flat.indexOf(line, at);
-      expect(found, `"${line}" is missing from the transcript, or out of order`).toBeGreaterThan(-1);
-      at = found + line.length;
-    }
-  });
-
-  it("adds only what is on screen rather than spoken", () => {
-    const extra = transcript.replace(/\s+/g, " ");
-    for (const line of spoken) expect(extra).toContain(line);
-    expect(extra).toContain("tomato.v-ai.org");
   });
 });

@@ -7,8 +7,8 @@ import type { MascotAnimation } from "./src/mascot.ts";
 import { notFoundPage } from "./src/notfound.ts";
 import { llmsTxt, robotsTxt, sitemapXml } from "./src/routes.ts";
 
-// Copied from the app by scripts/sync-shared.sh, so both show the same text.
-const LEGAL = new URL("./shared/Sources/App/Resources/Legal/", import.meta.url);
+// Copied from the app by scripts/sync-content.sh, so both show the same text.
+const LEGAL = new URL("./content/legal/", import.meta.url);
 
 /// Writes /help, /privacy and /terms into the deploy folder beside the other pages.
 function legalPages(): Plugin {
@@ -26,8 +26,8 @@ function legalPages(): Plugin {
 /// Writes 404.html, which Vercel serves for every unmatched path. The mascot
 /// and its animation are copied from the app.
 function notFound(): Plugin {
-  const ART = new URL("./shared/design/mascot/tomato.svg", import.meta.url);
-  const ANIMATION = new URL("./shared/Sources/Mascot/Resources/animations/mood-asks.json", import.meta.url);
+  const ART = new URL("./content/mascot/tomato.svg", import.meta.url);
+  const ANIMATION = new URL("./content/mascot/mood-asks.json", import.meta.url);
   return {
     name: "not-found-page",
     generateBundle() {

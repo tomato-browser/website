@@ -1,9 +1,8 @@
 /// <reference types="vite/client" />
 import { describe, expect, it } from "vitest";
-import faq from "../shared/Sources/App/Resources/Legal/faq.md?raw";
-import privacy from "../shared/Sources/App/Resources/Legal/privacy.md?raw";
-import terms from "../shared/Sources/App/Resources/Legal/terms.md?raw";
-import downloadHtml from "../parked/download/index.html?raw";
+import faq from "../content/legal/faq.md?raw";
+import privacy from "../content/legal/privacy.md?raw";
+import terms from "../content/legal/terms.md?raw";
 import homeHtml from "../public/index.html?raw";
 import { LEGAL_PAGES, legalPage, renderMarkdown } from "./legal";
 
@@ -15,7 +14,6 @@ function must<T>(value: T | null | undefined, what: string): T {
 const text = (el: Element | null | undefined): string => (el?.textContent ?? "").replace(/\s+/g, " ").trim();
 const SOURCES = { faq, privacy, terms };
 const home = parse(homeHtml);
-const download = parse(downloadHtml);
 const pages = LEGAL_PAGES.map((page) => ({ page, doc: parse(legalPage(page, SOURCES[page.file])) }));
 
 describe("the help and policy text", () => {
@@ -78,10 +76,10 @@ describe("the help, privacy and terms pages", () => {
     expect(text(privacy.doc.body)).toMatch(/child|children/i);
   });
 
-  it("use the download page's dock header, with links that work from here", () => {
+  it("use the home page's dock header, with links that work from here", () => {
     const dock = (doc: Document): Element[] => [...doc.querySelectorAll("[data-dock] > a")];
     for (const { doc } of pages) {
-      expect(dock(doc).map((a) => [a.className, text(a)])).toEqual(dock(download).map((a) => [a.className, text(a)]));
+      expect(dock(doc).map((a) => [a.className, text(a)])).toEqual(dock(home).map((a) => [a.className, text(a)]));
       for (const a of dock(doc)) expect(a.getAttribute("href")).toMatch(/^(\/|https:)/);
     }
   });
@@ -101,7 +99,7 @@ describe("the footer", () => {
   const footer = (doc: Document): Element[] => [...doc.querySelectorAll('footer nav[aria-label="Footer"] a')];
 
   it("links Help, the privacy policy and the terms from every page", () => {
-    for (const doc of [home, download, ...pages.map(({ doc }) => doc)]) {
+    for (const doc of [home, ...pages.map(({ doc }) => doc)]) {
       const links = footer(doc).map((a) => [a.getAttribute("href"), text(a)]);
       expect(links).toEqual(
         expect.arrayContaining([

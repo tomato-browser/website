@@ -1,5 +1,5 @@
 /// The page every unmatched path gets. Vercel serves 404.html for anything the
-/// deploy has no file for, so /download lands here once its page is parked.
+/// deploy has no file for, so the retired /download lands here.
 
 import { sitePage } from "./legal.js";
 import { type MascotAnimation, mascot } from "./mascot.js";

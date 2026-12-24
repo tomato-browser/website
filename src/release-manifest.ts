@@ -25,12 +25,12 @@ export const RELEASES: readonly Release[] = [
       "arm64": {
         "url": "https://pub-76209c5d7a8846d8a4cbc8be1fcb626e.r2.dev/tomato/0.1.0-beta/Tomato-0.1.0-beta-arm64.dmg",
         "size": "130 MB",
-        "sha256": "6badf0889f7e04baa4f2fa6e0ff2ae46fd414f78dfe5526fce94ec51ef9af3aa"
+        "sha256": "eaf1cc929a08f0998e1da6fe99f5e8727af9e2ef798850d2ca30b396ce87de3b"
       },
       "x86_64": {
         "url": "https://pub-76209c5d7a8846d8a4cbc8be1fcb626e.r2.dev/tomato/0.1.0-beta/Tomato-0.1.0-beta-x86_64.dmg",
         "size": "139 MB",
-        "sha256": "e7a9dab558e7da2accede995364f71b922abe69fb6ba3f1525ab4be0428290bb"
+        "sha256": "9142e6871a55be2e6724fb9273db7510a7d5fe951ffc4951a539321ac904fb42"
       }
     }
   }

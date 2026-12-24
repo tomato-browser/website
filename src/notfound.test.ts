@@ -1,7 +1,7 @@
 /// <reference types="vite/client" />
 import { describe, expect, it } from "vitest";
-import art from "../shared/design/mascot/tomato.svg?raw";
-import moodAsks from "../shared/Sources/Mascot/Resources/animations/mood-asks.json";
+import art from "../content/mascot/tomato.svg?raw";
+import moodAsks from "../content/mascot/mood-asks.json";
 import { type MascotAnimation, mascot, origins, sample } from "./mascot";
 import { NOT_FOUND, notFoundPage } from "./notfound";
 

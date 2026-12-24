@@ -1,12 +1,11 @@
 /// <reference types="vite/client" />
 import { describe, expect, it } from "vitest";
-import faq from "../shared/Sources/App/Resources/Legal/faq.md?raw";
-import privacy from "../shared/Sources/App/Resources/Legal/privacy.md?raw";
-import terms from "../shared/Sources/App/Resources/Legal/terms.md?raw";
+import faq from "../content/legal/faq.md?raw";
+import privacy from "../content/legal/privacy.md?raw";
+import terms from "../content/legal/terms.md?raw";
 import changelogMd from "../content/changelog.md?raw";
 import homeHtml from "../public/index.html?raw";
 import ogImage from "../public/og.jpg?inline";
-import tomatoSvg from "../public/tomato.svg?raw";
 import vercelJson from "../vercel.json?raw";
 import { changelogPage } from "./changelog";
 import { LEGAL_PAGES, legalPage } from "./legal";
@@ -154,14 +153,12 @@ describe("the social card image", () => {
   });
 });
 
-describe("the SVG favicon", () => {
-  it("is linked from every page and small enough to be one", () => {
+describe("the favicon", () => {
+  it("is the logo with the face on every page, with no SVG to override it", () => {
     for (const page of PAGES) {
-      const svg = [...page.doc.querySelectorAll('link[rel="icon"]')].map((link) => link.getAttribute("href"));
-      expect(svg, page.path).toContain("/tomato.svg");
+      const icons = [...page.doc.querySelectorAll('link[rel="icon"]')].map((link) => link.getAttribute("href"));
+      expect(icons, page.path).toEqual([expect.stringMatching(/favicon-32\.png$/)]);
     }
-    // The app's traced mascot is 200 KB; a favicon has to be nothing like that.
-    expect(tomatoSvg.length).toBeLessThan(4096);
   });
 });
 

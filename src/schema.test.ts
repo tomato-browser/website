@@ -1,6 +1,6 @@
 /// <reference types="vite/client" />
 import { describe, expect, it } from "vitest";
-import faq from "../shared/Sources/App/Resources/Legal/faq.md?raw";
+import faq from "../content/legal/faq.md?raw";
 import homeHtml from "../public/index.html?raw";
 import { LEGAL_PAGES, legalPage } from "./legal";
 import { ORIGIN } from "./routes";

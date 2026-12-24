@@ -148,7 +148,6 @@ export function sitePage(page: SitePage, main: string, head = ""): string {
 <meta name="color-scheme" content="dark">
 ${page.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${ORIGIN}/${page.slug}/">\n${socialTags({ title: page.title, description: page.description, path: `/${page.slug}/` })}`}${head}
 <link rel="stylesheet" href="/styles.css">
-<link rel="icon" href="/tomato.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/tomato-180.png">
 <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
