@@ -21,7 +21,7 @@ export function softwareApplicationLd(): string {
       "A lighter Mac browser built on the Chromium engine, with an assistant that stays off until you turn it on.",
     isAccessibleForFree: true,
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-    author: { "@type": "Person", name: "Vishal Patil", url: "https://v-ai.org" },
+    author: { "@type": "Person", name: "Vishal Patil", url: "https://vishalpatil.tech/" },
   });
 }
 
@@ -32,7 +32,7 @@ export function organizationLd(): string {
     name: "Tomato",
     url: `${ORIGIN}/`,
     logo: `${ORIGIN}/tomato-512.png`,
-    email: "tomato@v-ai.org",
+    email: "vishalpatil.imp@gmail.com",
   });
 }
 

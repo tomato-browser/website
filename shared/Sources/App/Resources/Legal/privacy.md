@@ -1,4 +1,4 @@
-This policy explains what Tomato, a free web browser for the Mac, keeps on your Mac, what leaves it and when, and how you stay in control. Last updated 1 October 2026.
+This policy explains what Tomato, a free web browser for the Mac, keeps on your Mac, what leaves it and when, and how you stay in control. Last updated 24 December 2026.
 
 ## The short version
 - Tomato keeps your browsing on your Mac.
@@ -54,21 +54,21 @@ The website uses Google Analytics to count visits, and it asks you first. Nothin
 There is no session recording anywhere: nothing watches or replays what you do on the site or in Tomato. Tomato in fact blocks the companies that sell session recording, along with other trackers.
 
 ## Registering for the beta
-If you give your email address on Tomato's website to register for the beta, that address is stored
-so we can send you one invitation when a place is free. Nothing else is stored with it beyond the
-date you registered.
+Tomato's website no longer takes registrations, and the beta is free to download. If you gave your
+email address there earlier to register for the beta, that address is stored so we can send you one
+invitation. Nothing else is stored with it beyond the date you registered.
 - It is never sold, never shared, and never used for anything but that invitation.
 - It is not part of My data in the app, because it is not tied to a Tomato account. Write to
-  tomato@v-ai.org and your address is removed.
+  vishalpatil.imp@gmail.com and your address is removed.
 - Every address is deleted once Tomato is publicly released, or sooner if you ask.
 
 ## Children
 Tomato is not for children under 13, and a Tomato account cannot be made without confirming you are
-13 or older. The beta registration form asks the same. If you believe a child under 13 has given us
-an address or made an account, write to tomato@v-ai.org and it will be removed.
+13 or older. If you believe a child under 13 has given us
+an address or made an account, write to vishalpatil.imp@gmail.com and it will be removed.
 
 ## Changes to this policy
 When this policy changes, the new version comes with the next Tomato update and appears on the website, with a new date at the top.
 
 ## Contact
-Questions about your data, or a request to see, export or delete it: tomato@v-ai.org.
+Questions about your data, or a request to see, export or delete it: vishalpatil.imp@gmail.com.

@@ -62,7 +62,7 @@ describe("the help, privacy and terms pages", () => {
 
   it("each name a way to reach someone", () => {
     for (const { page, doc } of pages) {
-      expect(text(doc.body), page.slug).toContain("tomato@v-ai.org");
+      expect(text(doc.body), page.slug).toContain("vishalpatil.imp@gmail.com");
       expect(text(doc.body), page.slug).not.toContain("contact address to be added");
     }
   });
@@ -82,7 +82,7 @@ describe("the help, privacy and terms pages", () => {
     const dock = (doc: Document): Element[] => [...doc.querySelectorAll("[data-dock] > a")];
     for (const { doc } of pages) {
       expect(dock(doc).map((a) => [a.className, text(a)])).toEqual(dock(download).map((a) => [a.className, text(a)]));
-      for (const a of dock(doc)) expect(a.getAttribute("href")).toMatch(/^\//);
+      for (const a of dock(doc)) expect(a.getAttribute("href")).toMatch(/^(\/|https:)/);
     }
   });
 });

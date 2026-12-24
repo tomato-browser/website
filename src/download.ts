@@ -3,7 +3,7 @@
 import { attachGlow } from "./glow.js";
 import { isMac } from "./mac.js";
 import { RELEASES, type Architecture } from "./release-manifest.js";
-import { ARCH_LABELS, newest } from "./releases.js";
+import { ARCH_LABELS, newest, versionLabel } from "./releases.js";
 
 /// Safari and Chrome both report "MacIntel" on Apple silicon, so the platform
 /// string cannot tell them apart. A WebGL renderer string can, and when that is
@@ -46,7 +46,7 @@ function render(detected: Architecture | null): void {
   if (main) {
     for (const link of all<HTMLAnchorElement>("[data-dl]")) link.href = main.build.url;
     for (const meta of all("[data-meta]")) {
-      meta.textContent = `Beta ${main.release.version} · ${main.build.size} · macOS 13 or later`;
+      meta.textContent = `Version ${versionLabel(main.release.version)} · ${main.build.size} · macOS 13 or later`;
     }
   }
   for (const line of all("[data-dl-other]")) {
@@ -59,12 +59,11 @@ function render(detected: Architecture | null): void {
     link.className = "hit underline underline-offset-4";
     link.href = other.build.url;
     link.setAttribute("download", "");
-    link.textContent = `Download beta ${other.release.version} for ${label}`;
+    link.textContent = `Download beta for ${label}`;
     // An older release stands in until the newest one has this build.
-    const later = latest && other.release !== latest ? ` The ${label} version of beta ${latest.version} is coming later.` : "";
+    const later = latest && other.release !== latest ? ` The ${label} version of ${versionLabel(latest.version)} is coming later.` : "";
     line.replaceChildren(`${label} Mac? `, link, `.${later}`);
   }
-  if (latest) for (const version of all("[data-version]")) version.textContent = `Beta ${latest.version}`;
 
   const mac = isMac(platform(), navigator.maxTouchPoints ?? 0);
   for (const block of all("[data-mac-only]")) block.hidden = !mac;

@@ -121,7 +121,7 @@ describe("the download page", () => {
   it("uses the home page's dock header, with links that work from here", () => {
     const dock = (doc: Document): Element[] => [...doc.querySelectorAll("[data-dock] > a")];
     expect(dock(download).map((a) => [a.className, text(a)])).toEqual(dock(home).map((a) => [a.className, text(a)]));
-    for (const a of dock(download)) expect(a.getAttribute("href")).toMatch(/^(\/|#releases$)/);
+    for (const a of dock(download)) expect(a.getAttribute("href")).toMatch(/^(\/|https:|#releases$)/);
     expect(download.querySelector("header.dock-bar")?.getAttribute("class")).toBe(home.querySelector("header.dock-bar")?.getAttribute("class"));
   });
 
@@ -171,20 +171,27 @@ describe("links to the install guide", () => {
 });
 
 describe("the home page's call to action", () => {
-  it("asks for an address instead of handing out a build", () => {
-    expect(home.querySelector("#register form")).not.toBeNull();
-    // Nothing on this page links a .dmg any more; the beta is invitation only.
-    expect(hrefs(home).filter((href) => href.endsWith(".dmg"))).toEqual([]);
-    expect(home.querySelectorAll("[data-dl], [data-meta], [data-dl-other]")).toHaveLength(0);
+  const latest = must(RELEASES[0], "a release");
+
+  it("offers one beta, 0.1.0, for both Mac kinds", () => {
+    expect(RELEASES.map((r) => r.version)).toEqual(["0.1.0"]);
+    for (const arch of kinds) expect(latest.builds[arch]?.url).toContain(`/0.1.0-beta/Tomato-0.1.0-beta-${arch}.dmg`);
   });
 
-  it("still states which beta is current, which site.ts keeps in step", () => {
-    expect(text(home.querySelector("[data-latest-version]"))).toBe(`Beta ${RELEASES[0]?.version}`);
+  it("downloads it from the top bar, the hero and the footer, with scripts off", () => {
+    const calls = [...home.querySelectorAll<HTMLAnchorElement>("a[data-dl]")];
+    expect(calls).toHaveLength(3);
+    for (const a of calls) {
+      expect(text(a)).toBe("Download beta");
+      expect(a.getAttribute("href")).toBe(latest.builds.arm64?.url);
+    }
+    expect(hrefs(home)).toContain(latest.builds.x86_64?.url);
+    expect(text(home.body)).not.toContain("Register for beta");
+    expect(home.querySelector("form")).toBeNull();
   });
 
-  it("points everyone at one place, whatever machine they are on", () => {
-    const calls = hrefs(home).filter((href) => href === "#register");
-    expect(calls.length).toBeGreaterThanOrEqual(2);
-    expect(home.querySelectorAll("[data-mac-only], [data-not-mac]")).toHaveLength(0);
+  it("states the current version, and links its author", () => {
+    expect(text(home.querySelector("[data-latest-version]"))).toBe("Version 0.1.0 (beta)");
+    expect(hrefs(home)).toContain("https://vishalpatil.tech/");
   });
 });

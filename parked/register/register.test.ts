@@ -1,7 +1,7 @@
 /// <reference types="vite/client" />
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import homeHtml from "../public/index.html?raw";
-import vercelJson from "../vercel.json?raw";
+import homeHtml from "./form.html?raw";
+import vercelJson from "../../vercel.json?raw";
 import { startRegister } from "./register";
 
 const parse = (html: string): Document => new DOMParser().parseFromString(html, "text/html");
@@ -74,11 +74,6 @@ describe("the hero markup", () => {
     expect(noscript!.textContent).toContain("tomato@v-ai.org");
   });
 
-  it("no longer loads the download script, and keeps the version line", () => {
-    const scripts = [...home.querySelectorAll("script[src]")].map((s) => s.getAttribute("src"));
-    expect(scripts.some((src) => src?.includes("download"))).toBe(false);
-    expect(home.querySelector("[data-latest-version]")).not.toBeNull();
-  });
 });
 
 describe("submitting", () => {

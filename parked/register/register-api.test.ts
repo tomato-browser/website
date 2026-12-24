@@ -1,6 +1,6 @@
 /// <reference types="vite/client" />
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { type Env, register } from "../api/register";
+import { type Env, register } from "./api";
 
 const ENV: Env = { SUPABASE_URL: "https://project.supabase.co", SUPABASE_SERVICE_KEY: "service-key-value" };
 

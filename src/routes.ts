@@ -20,7 +20,7 @@ export const ROUTES: readonly Route[] = [
   { path: "/", label: "Home", crawlable: true, footer: false },
   { path: "/#features", label: "Features", crawlable: false, footer: true },
   { path: "/#privacy", label: "Privacy", crawlable: false, footer: true },
-  { path: "/changelog/", label: "Changelog", crawlable: true, footer: true, blurb: "What shipped in each beta, newest first, and what is coming next." },
+  { path: "/changelog/", label: "Changelog", crawlable: true, footer: true, blurb: "What is in the beta, and what is coming next." },
   { path: "/help/", label: "Help", crawlable: true, footer: true, blurb: "Answers to the questions people ask most about Tomato." },
   { path: "/privacy/", label: "Privacy policy", crawlable: true, footer: true, blurb: "What stays on your Mac, what leaves it and when." },
   { path: "/terms/", label: "Terms of service", crawlable: true, footer: true, blurb: "The terms for using Tomato." },
@@ -75,6 +75,6 @@ ${pages}
 ## Notes
 
 - Tomato is macOS only and requires macOS 13 or later.
-- The project is in beta. ${ORIGIN}/ takes registrations for early access.
+- The project is in beta. ${ORIGIN}/ offers the beta download.
 `;
 }

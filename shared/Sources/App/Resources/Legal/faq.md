@@ -146,4 +146,4 @@ Every shortcut is also in the menus. Change any of them in Settings, under Short
 
 ## How do I get help?
 Read these answers first, or ask the assistant: it answers questions about Tomato from the guide that comes with it.
-For anything else, write to tomato@v-ai.org. Never send a password or a key.
+For anything else, write to vishalpatil.imp@gmail.com. Never send a password or a key.

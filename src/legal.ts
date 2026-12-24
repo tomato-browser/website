@@ -1,6 +1,7 @@
 /// Help, the privacy policy and the terms, built from the markdown the app bundles (ADR-219).
 /// The same small rules as the app: headings, paragraphs, "-" lists and **bold**, every character escaped.
 
+import { newest } from "./releases.js";
 import { ORIGIN, footerLinks } from "./routes.js";
 import { dataBlocks, faqPageLd } from "./schema.js";
 
@@ -163,7 +164,7 @@ ${page.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonica
     <a class="dock-item hit" href="/#features">Features</a>
     <a class="dock-item hit" href="/#privacy">Privacy</a>
     <a class="dock-item hit" href="/changelog/">Changelog</a>
-    <a class="dock-item hit dock-cta max-sm:hidden" href="/#register">Register for beta</a>
+    <a class="dock-item hit dock-cta max-sm:hidden" href="${newest("arm64")?.build.url ?? "/"}" data-dl download>Download beta</a>
   </nav>
 </header>
 
@@ -180,7 +181,7 @@ ${footer}
   </div>
   <div class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 pb-10 text-sm text-faint">
     <p>Free and non commercial. Built on Chromium through an open source framework.</p>
-    <p>Built by <a class="hit text-heading underline underline-offset-4" href="https://v-ai.org">Vishal</a></p>
+    <p>Built by <a class="hit text-heading underline underline-offset-4" href="https://vishalpatil.tech/">Vishal</a></p>
   </div>
 </footer>
 </body>

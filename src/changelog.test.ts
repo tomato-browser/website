@@ -19,12 +19,11 @@ const page = parse(changelogPage(changelogMd));
 const MAX_WORDS = 40;
 
 describe("the changelog", () => {
-  it("changelogHasEntryForEveryVersion: every version in CHANGELOG.md has an entry", () => {
-    const released = [...releaseNotes.matchAll(/^## \[(\d+\.\d+\.\d+)\]/gm)].map((match) => match[1]);
-    expect(released.length).toBeGreaterThan(0);
-    const listed = changelog.entries.map((entry) => entry.version);
-    for (const version of released) expect(listed, version).toContain(version);
-    for (const version of released) expect(page.querySelector(`[data-version="${version}"]`), version).not.toBeNull();
+  it("merges every app version so far into one beta, 0.1.0", () => {
+    expect(releaseNotes).toMatch(/^## \[0\.7\.0\]/m);
+    expect(changelog.entries.map((entry) => entry.version)).toEqual(["0.1.0"]);
+    expect(text(page.querySelector('[data-version="0.1.0"] h2'))).toBe("Version 0.1.0 (beta)");
+    expect(page.querySelectorAll('[data-version="0.1.0"] li').length).toBeGreaterThanOrEqual(7);
   });
 
   it("changelogUpcomingComesFirst: Upcoming, then every version newest first", () => {
@@ -35,12 +34,12 @@ describe("the changelog", () => {
     expect(versions).toEqual([...versions].sort((a, b) => b.localeCompare(a, "en", { numeric: true })));
   });
 
-  it("keeps each summary to 40 words, with an ISO date shown in the site's format", () => {
+  it("keeps each point to 40 words, with an ISO date shown in the site's format", () => {
     for (const entry of changelog.entries) {
-      expect(entry.summary.split(/\s+/).length, entry.version).toBeLessThanOrEqual(MAX_WORDS);
+      for (const point of entry.points) expect(point.split(/\s+/).length, point).toBeLessThanOrEqual(MAX_WORDS);
       expect(entry.date, entry.version).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     }
-    expect(page.querySelector('[data-version="0.1.0"] time')?.outerHTML).toBe('<time datetime="2026-09-29">29 Sep 2026</time>');
+    expect(page.querySelector('[data-version="0.1.0"] time')?.outerHTML).toBe('<time datetime="2026-10-07">7 Oct 2026</time>');
   });
 
   it("refuses a heading it cannot read, so a typo fails the build", () => {
@@ -89,7 +88,7 @@ describe("the footer", () => {
     // row on this page was rewritten to the newest version, losing its date
     // and summary.
     const rows = [...page.querySelectorAll("[data-version]")];
-    expect(rows.length).toBeGreaterThan(1);
+    expect(rows.length).toBeGreaterThan(0);
     expect(new Set(rows.map((row) => row.getAttribute("data-version"))).size).toBe(rows.length);
     for (const row of rows) expect(row.querySelector("time"), row.getAttribute("data-version") ?? "").not.toBeNull();
   });
@@ -105,7 +104,7 @@ describe("the footer", () => {
   it("puts Changelog in the top bar where Beta notes was, and links the old notes nowhere", () => {
     for (const [name, doc] of Object.entries(docs)) {
       const dock = [...doc.querySelectorAll("[data-dock] > a")];
-      expect(dock.map(text), name).toEqual(["Tomato", "Features", "Privacy", "Changelog", "Register for beta"]);
+      expect(dock.map(text), name).toEqual(["Tomato", "Features", "Privacy", "Changelog", "Download beta"]);
       expect(dock[3]?.getAttribute("href"), name).toBe("/changelog/");
       const links = [...doc.querySelectorAll("a")].map((a) => a.getAttribute("href") ?? "");
       expect(links.filter((href) => href.endsWith("#beta")), name).toEqual([]);

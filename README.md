@@ -11,7 +11,7 @@
 
 ---
 
-Static HTML, Tailwind and a little TypeScript, bundled by Vite and hosted on Vercel. The one piece of server code is the beta registration endpoint. The site also serves the app's auto update feeds, so a deploy can offer an update to every user.
+Static HTML, Tailwind and a little TypeScript, bundled by Vite and hosted on Vercel. There is no server code. Visitors download the current version, 0.1.0 (beta), straight from Cloudflare R2. The site also serves the app's auto update feeds, so a deploy can offer an update to every user.
 
 ## Run it
 
@@ -23,7 +23,7 @@ npm run build      # writes into public/
 npm run serve      # http://localhost:8800
 ```
 
-`npm run serve` imitates the Vercel deploy: clean URLs, the 404 page and `/api/register`. Without the Supabase variables it uses a fake database and writes nothing. `npm run dev` rebuilds the stylesheet as you edit.
+`npm run serve` imitates the Vercel deploy: clean URLs and the 404 page. `npm run dev` rebuilds the stylesheet as you edit.
 
 ```bash
 npm test
@@ -36,11 +36,10 @@ npm run typecheck
 | --- | --- |
 | `public/` | The deploy folder: the home page, images, fonts, videos and update feeds |
 | `src/` | Scripts, page builders and tests |
-| `api/register.ts` | The beta registration endpoint (a Vercel Function) |
 | `content/changelog.md` | The text of the `/changelog` page |
 | `shared/` | Copies of files owned by the app and marketing repositories |
 | `install-guide/` | The installer window background, used by the app's packaging script |
-| `parked/` | The download page, kept out of the deploy for now |
+| `parked/` | Code kept out of the deploy: the old download page and the beta sign up |
 | `mock/` | A design mock |
 
 The build also writes `/help`, `/privacy`, `/terms`, `/changelog`, the 404 page, `sitemap.xml`, `robots.txt` and `llms.txt` into `public/`. Git ignores those.
@@ -63,9 +62,7 @@ Vercel builds every push, using `vercel.json`. In the Vercel project:
 
 - **Git:** `tomato-browser/website`
 - **Root Directory:** empty
-- **Environment variables:** `SUPABASE_URL` and `SUPABASE_SERVICE_KEY`
-
-The `beta_signup` table that the endpoint writes to is created by the app repository, in `supabase/migrations/`.
+- **Environment variables:** none are required. `VITE_GA_ID` turns on Google Analytics.
 
 ## Releases
 

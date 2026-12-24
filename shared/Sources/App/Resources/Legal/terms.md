@@ -41,15 +41,15 @@ people you send them to. Tomato cannot read them, and the server holds them only
 delivered. You can block a sender in Tomato at any time, which refuses everything they send.
 
 Because Tomato cannot read messages, it cannot moderate them. If someone is using Tomato to harm
-you, block them and write to tomato@v-ai.org.
+you, block them and write to vishalpatil.imp@gmail.com.
 
 ## Copyright
 Tomato hosts no public content and cannot read the messages people send each other. If you believe
-something in Tomato infringes your copyright, write to tomato@v-ai.org with enough detail to
+something in Tomato infringes your copyright, write to vishalpatil.imp@gmail.com with enough detail to
 identify the work and where it appears, and it will be looked into.
 
 ## Changes to these terms
 When these terms change, the new version comes with the next Tomato update and appears on the website, with a new date at the top. If you keep using Tomato after a change, you accept the new terms.
 
 ## Contact
-Questions about these terms: tomato@v-ai.org.
+Questions about these terms: vishalpatil.imp@gmail.com.

@@ -1,0 +1,22 @@
+<!-- The beta sign up block, removed from the home page. Not deployed. -->
+        <div id="register" class="mt-6 sm:mt-7">
+          <form class="grid gap-3.5" novalidate data-reg-form>
+            <label class="sr-only" for="beta-email">Email address</label>
+            <div class="reg-combo">
+              <div class="reg-combo-in">
+                <input id="beta-email" type="email" name="email" required autocomplete="email" inputmode="email"
+                  placeholder="you@example.com" data-reg-email>
+                <button class="reg-go" type="submit" data-reg-submit><span data-reg-label>Register</span></button>
+              </div>
+            </div>
+            <div class="trap" aria-hidden="true"><label>Leave this empty<input type="text" name="trap" tabindex="-1"
+                  autocomplete="off"></label></div>
+            <p class="font-mono text-[13px] text-faint" data-reg-status role="status" aria-live="polite">Free for Mac.
+              For ages 13 and up. One email when your invite is ready.</p>
+          </form>
+          <noscript>
+            <p class="mt-3.5 text-[15px] text-muted">Turn on JavaScript to register, or write to <a
+                class="hit underline underline-offset-4" href="mailto:tomato@v-ai.org">tomato@v-ai.org</a> and we will
+              add you.</p>
+          </noscript>
+        </div>

@@ -15,3 +15,6 @@ export function newest(arch: Architecture, releases: readonly Release[] = RELEAS
   }
   return null;
 }
+
+/// How a version reads everywhere on the site.
+export const versionLabel = (version: string): string => `${version} (beta)`;
